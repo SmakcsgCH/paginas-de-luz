@@ -42,7 +42,7 @@ icon('backletter','prev');
 // Duración de cada plano, en segundos. La carta espera a la lectora.
 const duration=[0,8.6,11,8.4,8.1,10.4,6.9,10,7.2,9.4,8.7,10.5,8.4,8,9.2,6.8,10.7,17.5];
 const splits={2:'poco a poco',5:'hubo momentos',7:'y un día',11:'pero sí podemos',16:'si los dos'};
-const descriptions=['Dos siluetas y sus perritos junto al lago','Dos teléfonos en balcones separados, unidos por una luz','Pasan el día y la noche entre mensajes','Una conversación bajo las estrellas','Los perritos juegan junto al puesto de biónicos','Una constelación se dibuja en el cielo','El cielo se cubre de nubes','Cada uno toma su camino bajo la lluvia','Dos caminos separados en la tormenta','Llega un mensaje y el cielo empieza a despejarse','Vuelven las flores y aparece un arcoíris','Nos encontramos en un jardín de cerezos','Una carta viaja entre Quintana Roo y Guadalajara','La distancia entre los dos','Una tarde imaginada compartiendo un biónico','Un camino lleno de flores al atardecer','Caminamos juntos de la mano','La casa rosa y una rosa para Anny','La carta de Luis','Dos personas bajo las estrellas','Un abrazo y fuegos artificiales','Una banca bajo las estrellas','Un jardín tranquilo'];
+const descriptions=['Dos siluetas y sus perritos junto al lago','Dos teléfonos en balcones separados, unidos por una luz','Pasan el día y la noche entre mensajes','Una conversación bajo las estrellas','Los perritos juegan bajo las luces del jardín','Una constelación se dibuja en el cielo','El cielo se cubre de nubes','Cada uno toma su camino bajo la lluvia','Dos caminos separados en la tormenta','Llega un mensaje y el cielo empieza a despejarse','Vuelven las flores y aparece un arcoíris','Nos encontramos en un jardín de cerezos','Una carta viaja entre Quintana Roo y Guadalajara','La distancia entre los dos','Una tarde imaginada en una banca junto al lago','Un camino lleno de flores al atardecer','Caminamos juntos de la mano','La casa rosa y una rosa para Anny','La carta de Luis','Dos personas bajo las estrellas','Un abrazo y fuegos artificiales','Una banca bajo las estrellas','Un jardín tranquilo'];
 let scene=0,sec=0,age=0,loaded=false,paused=false,quality=2,last=0,handle,frames=0,elapsed=0,sampled=0,slow=0,fast=0,tagTimer,controlTimer,captionIndex=-1,scrollPos=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const memory='paginas.lugar.v1';
@@ -60,7 +60,7 @@ function tag(text,x=.5,y=.46,ms=2100){
  el.style.top=Math.max(60,Math.min(h-5,y*h))+'px';tagTimer=setTimeout(()=>el.hidden=true,ms)
 }
 const volume=$('volume'),effects=$('effects');
-let muted=false,previous=38,ctx,sfx,air,noise,blocked=false,nextBird=0,nextStep=0,fade=.2,wasRain=-1;
+let muted=false,previous=Number(volume.value),ctx,sfx,air,noise,blocked=false,nextBird=0,nextStep=0,fade=.2,wasRain=-1;
 function effective(){return muted?0:Number(volume.value)/100}
 function soundIcon(){
  let quiet=effective()===0||blocked;
@@ -91,7 +91,7 @@ function blip(f,h,dur,amp,after=0,type='sine'){
  g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(amp,a+.018);g.gain.exponentialRampToValueAtTime(.0001,a+dur);g.connect(sfx);o.start(a);o.stop(a+dur+.01)
 }
 function ambience(dt){
- const rain=world.weather(),target=scene===18||scene===19?.58:scene===17&&sec>8?1:.82-.46*rain;
+ const rain=world.weather(),target=scene===18||scene===19?.62:scene===17&&sec>8?.85:.78-.38*rain;
  fade+=(target-fade)*Math.min(1,dt*1.75);
  const newVol=effective()*fade;if(Math.abs(music.volume-newVol)>.001)music.volume=newVol;
  if(!ctx||!effects.checked||!effective())return;
@@ -259,7 +259,7 @@ sky.onclick=e=>{
  if(!loaded)return;
  controls(true);if(paused)return;
  let b=sky.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
- let name=world.interact(x,y),labels={niki:'Niki',raya:'Raya',puppy:'¡Guau!',kitty:'¡Miau!',monkey:'¡Qué salto!',letter:'Me encanta volver a reír contigo.',fruit:'¡El biónico de Guadalajara!',water:'Un deseo entre los dos'};
+ let name=world.interact(x,y),labels={niki:'Niki',raya:'Raya',puppy:'¡Guau!',kitty:'¡Miau!',monkey:'¡Qué salto!',letter:'Me encanta volver a reír contigo.',water:'Un deseo entre los dos'};
  if(labels[name])tag(labels[name],x,y-.08);
  if(['niki','raya','puppy'].includes(name)){blip(390,190,.16,.06,0,'triangle');blip(430,235,.12,.044,.17,'triangle')}
  else if(name==='kitty'){blip(590,870,.2,.04);blip(870,490,.35,.05,.19)}

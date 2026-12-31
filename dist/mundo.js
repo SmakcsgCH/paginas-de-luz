@@ -327,10 +327,6 @@ function bench(x,y){
  for(let k of [0,1,2]){rect(x-27,y-25+k*5,54,5,'#572747');rect(x-26,y-25+k*5,52,3,'#e79b79')}
  rect(x-28,y-10,56,4,'#803951');rect(x-28,y-10,56,2,'#ffca89')
 }
-function fruit(x,y){
- rect(x-8,y,17,4,'#fff0c9');rect(x-6,y+4,13,3,'#f48495');rect(x-4,y+7,9,1,'#a94165');line(x+4,y,x+8,y-9,'#fdecde',2)
- for(let j=-6;j<=6;j+=3){rect(x+j,y-2-abs(j%2),3,3,['#84c567','#ffb644','#fd637e','#fff4d9','#ffcb6a'][(j+6)/3]);px(x+j,y-2,'#fff4df')}
-}
 function garden(x,y){
  const u=x-min(89,X*.65),v=y+16,b=x+min(90,X*.65);
  oval(u,v,18,6,'#733f66');oval(u,v-2,18,5,'#f2aaa6');oval(u,v-3,16,4,'#82ceef')
@@ -355,7 +351,7 @@ function bubble(x,y,what){
  if(what==='heart')heart(x,y-2)
  else if(what==='game'){
   rect(x-9,y-5,19,10,'#6c497a');rect(x-10,y-2,5,9,'#583765');rect(x+6,y-2,5,9,'#583765');rect(x-7,y-1,5,1,'white');rect(x-5,y-3,1,5,'white');rect(x+3,y,2,2,'#ff94af');rect(x+6,y-3,2,2,'#ffcb7f')
- }else if(what==='fruit')fruit(x,y-1)
+ }
  else for(let j=-1;j<=1;j++)rect(x-1+j*5,y-1-R(1.6*sin(t*4+j)),3,3,'#a85278')
 }
 function rose(x,y,k){
@@ -550,16 +546,6 @@ function memories(){
  }
  if(id===4){
   festoon(H*.16,17,'#73375b');
-  let u=X+min(X*.32,69),v=bank-10;
-  rect(u-30,v-51,5,51,'#733950');rect(u+26,v-51,5,51,'#733950');
-  rect(u-32,v-25,64,24,'#b05462');rect(u-30,v-21,60,17,'#f39581');
-  for(let i=-3;i<4;i++){let x=u+8*i-4,c=i%2?'#f35477':'#ffebd3';
-   rect(x,v-61,8,13,c);oval(x+4,v-48,4,3,c);rect(x,v-60,2,12,i%2?'#ff91a8':'#ffd5bb');
-   oval(x+3,v-27,4,4,['#ff944f','#8ed475','#fcdb68','#e24f68'][(i+3)%4]);px(x+4,v-30,'#fff5b0')
-  }
-  rect(u-34,v-24,68,3,'#fff0bd');textLabel('Biónicos',u,v-10);
-  fruit(u,v-31);hotspot('fruit',u,v-31,12);
-  glow(u,v-35,32,'#ffba56',.17)
  }
  if(id===5||id===21){
   let ys=H*(id===21?.135:.199),r=min(33,H*(id===21?.046:.076)),lastX,lastY;
@@ -790,9 +776,9 @@ function people(rain){
  if(id===3||id===4||id===5){
   let index=(F(t*.69)+id)%3;
   bubble(u-15,y-61+2*sin(t*1.52),index===1?'dots':id===3?'game':'heart');
-  bubble(v+15,y-59-2*sin(t*1.52),id===4?'fruit':index===0?'heart':'dots')
+  bubble(v+15,y-59-2*sin(t*1.52),index===0?'heart':'dots')
  }
- if(id===14){fruit(X,y-13);hotspot('fruit',X,y-13,12)}
+
  if(id===17&&s>8.5||id===18||id===19)rose(X+(id===17?mix(-8,3,ease(s,8.5,12.9)):3),y-18,id===17?ease(s,8.5,10.7):1);
  if(id===20&&s>1.8){line(u+3,y-17,v-1,y-15,'#464863',3);line(v-1,y-17,u+2,y-14,'#ffacc8',3);heart(X,y-57+2*sin(t*1.9))}
 }
