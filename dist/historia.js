@@ -197,6 +197,7 @@ function pause(on){
 }
 function show(to,offset=0,auto=false){
  if(!loaded)return;
+ const navigating=!auto&&scene>0&&scene<18;
  if(scene!==to&&to>0&&to<=18)world.transition();
  scene=to;sec=offset;world.reset();captionIndex=-1;
  $('tag').hidden=true;$('share').hidden=true;$('message').value='';prefs(false);
@@ -216,7 +217,7 @@ function show(to,offset=0,auto=false){
  }
  if(intro){$('resume').hidden=!saved();fade=.14}
  save();pause(false);draw();
- if(film)controls(!auto&&to!==1&&offset===0,1700);
+ if(film)controls(navigating,3500);
 }
 function beginStory(){
  audioSetup();if(music.readyState)music.currentTime=0;
