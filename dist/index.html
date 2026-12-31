@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e1436">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Hay cosas que quería decirte de una manera diferente">
+<meta property="og:locale" content="es_MX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anny, una pequeña historia para ti">
+<meta property="og:description" content="Hay cosas que quería decirte de una manera diferente">
+<meta property="og:url" content="https://smakcsgch.github.io/paginas-de-luz/">
+<meta property="og:image" content="https://smakcsgch.github.io/paginas-de-luz/arte/portada.jpg">
+<meta property="og:image:secure_url" content="https://smakcsgch.github.io/paginas-de-luz/arte/portada.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dos personas y sus cachorros mirando las estrellas desde un jardín de cerezos">
+<meta name="twitter:card" content="summary_large_image">
+<title>Para Anny · Nuestra historia aún tiene páginas por escribir</title>
+<link rel="icon" href="./arte/corazon.svg" type="image/svg+xml">
+<link rel="preload" href="./letras/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./letras/lora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./estilo.css">
+<script defer src="./mundo.js"></script>
+<script defer src="./historia.js"></script>
+</head>
+<body>
+<main id="app" class="intro">
+  <div id="stage">
+    <canvas id="sky" role="img" aria-label="Un cielo estrellado sobre un valle con cerezos"></canvas>
+    <div id="welcome">
+      <h1>Para Anny</h1>
+      <div class="emblem" aria-hidden="true"><i></i><img alt="" src="./arte/corazon.svg"><i></i></div>
+      <p>Quería contarte algo de una manera<br> un poquito diferente</p>
+      <button id="start" class="primary">Comenzar nuestra historia</button>
+      <button id="resume" hidden>Continuar donde me quedé</button>
+    </div>
+    <div id="tag" hidden></div>
+    <div id="loader"><div><img src="./arte/sol.png" alt=""><img src="./arte/nube.png" alt=""></div>Preparando la historia…</div>
+  </div>
+  <nav aria-label="Controles de reproducción" id="controls">
+    <div id="playback" hidden>
+      <button id="home" aria-label="Volver a la portada" title="Portada"></button>
+      <button id="prev" aria-label="Retroceder" title="Retroceder"></button>
+      <button id="pause" aria-label="Pausar" title="Pausar"></button>
+      <button id="next" aria-label="Avanzar" title="Avanzar"></button>
+      <button id="repeat" aria-label="Repetir esta parte" title="Repetir esta parte"></button>
+    </div>
+    <button id="sound" aria-label="Opciones de sonido" title="Sonido" aria-expanded="false"></button>
+  </nav>
+  <section id="options" hidden>
+    <label for="volume">Volumen</label>
+    <div><button id="mute" aria-label="Silenciar"></button><input type="range" min="0" max="100" value="38" id="volume" aria-label="Volumen"></div>
+    <label><input type="checkbox" id="effects" checked> Sonidos del jardín</label>
+    <a id="chrome" hidden>Abrir en Chrome ↗</a>
+  </section>
+  <section id="panel" hidden><div id="dialogue">
+    <p id="line" aria-live="polite"></p>
+    <div id="choices" hidden>
+      <button>Sí, me gustaría</button><button>Quiero pensarlo</button><button>Prefiero que sigamos como estamos</button>
+    </div>
+    <button id="readAgain" hidden>Volver a leer la carta</button>
+    <footer id="ending" hidden>
+      <button id="review">Compartir mi respuesta por WhatsApp</button>
+      <button id="chooseAgain">Volver a la pregunta</button>
+    </footer>
+  </div></section>
+  <section id="letter" hidden>
+   <article>
+    <div class="paper">
+      <div class="emblem"><i></i><img alt="" src="./arte/corazon.svg"><i></i></div>
+      <p>Anny,</p>
+      <p>Después de todo lo que hemos vivido, de los momentos bonitos, de las veces que nos hicimos reír y también de aquellas en las que las cosas no salieron como esperábamos, quería decirte algo.</p>
+      <p>Me alegra mucho que hayamos vuelto a hablar. Me gusta compartir momentos contigo, escuchar tus ocurrencias y pensar en todas esas cosas que algún día podríamos hacer juntos.</p>
+      <p>Sé que nuestra historia no ha sido perfecta y tampoco espero que lo sea. Pero creo que, si los dos queremos, podríamos intentar hacer las cosas de una manera diferente.</p>
+      <p>No quiero apresurarnos ni que tengamos que ser algo de un día para otro. Simplemente me gustaría que fuéramos formando algo bonito entre los dos, poco a poco, con confianza, cariño y ganas de hacer las cosas bien.</p>
+      <p>No sé qué nos depare el futuro, pero me gustaría descubrirlo contigo.</p>
+      <p>Y por eso quería preguntarte algo…</p>
+      <p>Con cariño, Luis</p>
+      <footer><button id="backletter" aria-label="Volver a la rosa"></button><button class="primary" id="ask">Continuar <b class="arrow"></b></button></footer>
+    </div>
+   </article>
+  </section>
+  <div id="share" hidden>
+    <form>
+      <h2>Tu respuesta</h2>
+      <label for="message">Puedes cambiar el mensaje antes de abrir WhatsApp.</label>
+      <textarea id="message" rows="4" maxlength="800"></textarea>
+      <small>Tú eliges el contacto y decides si lo envías.</small>
+      <footer><button type="button" id="cancel">Volver</button><button class="primary" type="submit">Abrir WhatsApp</button></footer>
+    </form>
+  </div>
+</main>
+<audio id="music" loop preload="none" playsinline src="./audio/luz.mp3"></audio>
+<noscript>Activa JavaScript para ver la historia.</noscript>
+</body>
+</html>
